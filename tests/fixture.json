@@ -1,0 +1,85 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {
+    "sido": "서울특별시",
+    "sigungu": "관악구"
+  },
+  "mock": {
+    "/rest/court_auction_search": {
+      "success": 1,
+      "items": [
+        {
+          "caseNo": "2025타경12345",
+          "court": "예시지방법원",
+          "itemNo": 1,
+          "address": "서울특별시 관악구 봉천동 1675-8",
+          "propertyKind": "아파트",
+          "appraisedPrice": 450000000,
+          "minimumPrice": 288000000,
+          "failedCount": 2,
+          "saleDate": "2026-12-22",
+          "status": "bidding"
+        },
+        {
+          "caseNo": "2025타경22222",
+          "court": "예시지방법원",
+          "itemNo": 1,
+          "address": "서울특별시 서초구 방배동 12-3",
+          "propertyKind": "다세대",
+          "appraisedPrice": 300000000,
+          "minimumPrice": 300000000,
+          "failedCount": 0,
+          "saleDate": "2026-12-24",
+          "status": "bidding"
+        }
+      ],
+      "total": 2,
+      "page": 1,
+      "page_size": 20,
+      "cost": 40
+    }
+  },
+  "expect": {
+    "사건번호": "2025타경12345",
+    "변동": "최초 기록"
+  },
+  "expectedRows": [
+    {
+      "사건번호": "2025타경12345",
+      "물건": 1,
+      "법원": "예시지방법원",
+      "소재지": "서울특별시 관악구 봉천동 1675-8",
+      "종류": "아파트",
+      "감정가": "450,000,000",
+      "최저가": "288,000,000",
+      "유찰": 2,
+      "매각기일": "2026-12-22",
+      "상태": "bidding",
+      "처리상태": "완료",
+      "변동": "최초 기록"
+    },
+    {
+      "사건번호": "2025타경22222",
+      "물건": 1,
+      "법원": "예시지방법원",
+      "소재지": "서울특별시 서초구 방배동 12-3",
+      "종류": "다세대",
+      "감정가": "300,000,000",
+      "최저가": "300,000,000",
+      "유찰": 0,
+      "매각기일": "2026-12-24",
+      "상태": "bidding",
+      "처리상태": "완료",
+      "변동": "최초 기록"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/court_auction_search"
+  ],
+  "expectedFirstParams": {
+    "sido": "서울특별시",
+    "sigungu": "관악구",
+    "page": "1"
+  }
+}
